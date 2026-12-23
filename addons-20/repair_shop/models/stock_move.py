@@ -17,6 +17,24 @@ class StockMove(models.Model):
             self.sudo().repair_id._raise_if_delivered()
         return super().write(vals)
 
+    def _with_sale_rights(self):
+        """Technicians change parts, never sale orders: quantities get there at the standard price."""
+        moves = self.sudo()
+        if not self.env.su and not self.env.user.has_group('sales_team.group_sale_salesman'):
+            moves.filtered(
+                lambda move: move.repair_id and move.price_unit and not move.sale_line_id and move.state != 'done'
+            ).price_unit = 0.0
+        return moves
+
+    def _create_repair_linked_line(self):
+        return super(StockMove, self._with_sale_rights())._create_repair_linked_line()
+
+    def _update_repair_linked_line(self):
+        return super(StockMove, self._with_sale_rights())._update_repair_linked_line()
+
+    def _clean_repair_linked_lines(self):
+        return super(StockMove, self._with_sale_rights())._clean_repair_linked_lines()
+
 
 class StockMoveLine(models.Model):
     _inherit = 'stock.move.line'
