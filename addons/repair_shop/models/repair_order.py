@@ -1,6 +1,7 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+GROUP_TECHNICIAN = 'repair_shop.group_repair_technician'
 GROUP_FRONT_DESK = 'repair_shop.group_repair_front_desk'
 GROUP_MANAGER = 'repair_shop.group_repair_manager'
 
@@ -88,6 +89,9 @@ class RepairOrder(models.Model):
             self._check_shop_group(GROUP_MANAGER if delivered else GROUP_FRONT_DESK)
         if FROZEN_AFTER_HANDOVER & vals.keys():
             delivered._raise_if_delivered()
+        # Warranty sets the quoted prices to zero.
+        if 'under_warranty' in vals and self.sudo().sale_order_id and self.env.user.has_group(GROUP_TECHNICIAN):
+            self._check_shop_group(GROUP_FRONT_DESK)
         return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
@@ -108,6 +112,17 @@ class RepairOrder(models.Model):
             raise UserError(_(
                 'The device of %s was already handed over. A repair manager must undo the handover first.',
                 ', '.join(delivered.mapped('name'))))
+
+    def _with_sale_rights(self):
+        """A repair created from a sale order updates its line, which a technician cannot write."""
+        self.check_access('write')
+        return self.sudo() if self.sudo().sale_order_line_id else self
+
+    def action_repair_done(self):
+        return super(RepairOrder, self._with_sale_rights()).action_repair_done()
+
+    def action_repair_cancel(self):
+        return super(RepairOrder, self._with_sale_rights()).action_repair_cancel()
 
     def action_deliver(self):
         """Hand the device over, repaired or not, and freeze the order."""
