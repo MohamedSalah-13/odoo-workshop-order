@@ -1,0 +1,11 @@
+# يضاف إلى docker-compose.yml لتشغيل نسخة Odoo 20، بقاعدة بيانات ومنفذ مستقلين عن نسخة 18:
+# docker compose -f docker-compose.yml -f docker-compose.odoo20.yml up -d
+name: odoo-workshop-demo-20
+
+services:
+  odoo:
+    image: odoo:20
+    ports: !override
+      - "127.0.0.1:8070:8069"
+    volumes:
+      - ./addons-20:/mnt/extra-addons:ro
