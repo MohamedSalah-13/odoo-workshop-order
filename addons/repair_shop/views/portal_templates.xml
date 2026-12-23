@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Public page behind the QR code. Show only what the customer already knows:
+         no phone number, internal notes or parts list. -->
+    <template id="portal_repair_tracking" name="Repair Tracking">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4" style="max-width: 720px;">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                    <div>
+                        <small class="text-muted">Repair Order</small>
+                        <h2 class="mb-0" t-field="repair.name"/>
+                    </div>
+                    <span t-attf-class="badge fs-6 #{'text-bg-danger' if repair.shop_status == 'cancelled' else 'text-bg-success' if repair.shop_status in ('ready', 'delivered') else 'text-bg-primary'}"
+                          t-out="status_label"/>
+                </div>
+
+                <div t-if="repair.shop_status == 'cancelled'" class="alert alert-warning" role="alert">
+                    This repair was cancelled. Please contact us to collect your device.
+                </div>
+                <div t-else="" class="d-flex mb-4">
+                    <div t-foreach="steps" t-as="step" class="flex-fill text-center px-1">
+                        <div t-attf-class="rounded-pill mb-2 #{'bg-success' if step['reached'] else 'bg-200'}"
+                             style="height: 8px;"/>
+                        <small t-att-class="'fw-bold' if step['reached'] else 'text-muted'" t-out="step['label']"/>
+                    </div>
+                </div>
+
+                <div t-if="quotation_url" class="alert alert-info" role="alert">
+                    <p>The repair cost is ready. We will start once you approve it.</p>
+                    <a class="btn btn-primary" t-att-href="quotation_url">Review and approve the quotation</a>
+                </div>
+
+                <table class="table">
+                    <tbody>
+                        <tr t-if="repair.device_description">
+                            <th>Device</th>
+                            <td><span t-field="repair.device_description"/></td>
+                        </tr>
+                        <tr t-if="repair.reported_issue">
+                            <th>Reported Problem</th>
+                            <td><span t-field="repair.reported_issue"/></td>
+                        </tr>
+                        <tr t-if="repair.accessories">
+                            <th>Accessories Received</th>
+                            <td><span t-field="repair.accessories"/></td>
+                        </tr>
+                        <tr>
+                            <th>Received On</th>
+                            <td><span t-field="repair.received_date" t-options="{'widget': 'date'}"/></td>
+                        </tr>
+                        <tr t-if="repair.delivered_date">
+                            <th>Handed Over On</th>
+                            <td><span t-field="repair.delivered_date" t-options="{'widget': 'date'}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="text-muted">
+                    <strong t-field="company.name"/>
+                    <a t-if="company.phone" t-attf-href="tel:#{company.phone}" class="ms-2" dir="ltr" t-field="company.phone"/>
+                </p>
+            </div>
+        </t>
+    </template>
+</odoo>

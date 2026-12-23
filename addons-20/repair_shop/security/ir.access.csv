@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_repair_technician_scope,Repair orders: technician sees own and unassigned,repair.order,,crud,"[(1, '=', 1)] if not user.has_group('repair_shop.group_repair_technician') or user.has_group('repair_shop.group_repair_front_desk') else [('user_id', 'in', [user.id, False])]"

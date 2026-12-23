@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_intake_receipt" model="ir.actions.report">
+        <field name="name">Intake Receipt</field>
+        <field name="model">repair.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">repair_shop.report_intake_receipt</field>
+        <field name="print_report_name">'Intake Receipt - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="repair.model_repair_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Text alignment is left to Odoo, which mirrors the page for RTL languages. -->
+    <template id="report_intake_receipt_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <div class="row">
+                    <div class="col-9">
+                        <h2>Intake Receipt <span t-field="o.name"/></h2>
+                        <p class="mb-1"><strong>Customer: </strong><span t-field="o.partner_id.name"/></p>
+                        <p t-if="o.partner_id.phone" class="mb-1">
+                            <strong>Phone: </strong><span t-field="o.partner_id.phone" dir="ltr"/>
+                        </p>
+                        <p class="mb-1"><strong>Received On: </strong><span t-field="o.received_date" t-options="{'widget': 'datetime', 'hide_seconds': True}"/></p>
+                    </div>
+                    <div class="col-3 text-center">
+                        <div t-out="o._get_tracking_url()"
+                             t-options="{'widget': 'barcode', 'symbology': 'QR', 'width': 130, 'height': 130}"/>
+                        <small>Scan to track your repair</small>
+                    </div>
+                </div>
+
+                <table class="table table-sm mt-3">
+                    <tbody>
+                        <tr>
+                            <th style="width: 30%;">Device</th>
+                            <td>
+                                <span t-if="o.device_description" t-field="o.device_description"/>
+                                <span t-elif="o.product_id" t-field="o.product_id"/>
+                            </td>
+                        </tr>
+                        <tr t-if="o.device_serial">
+                            <th>IMEI / Serial Number</th>
+                            <td><span t-field="o.device_serial" dir="ltr"/></td>
+                        </tr>
+                        <tr t-if="o.reported_issue">
+                            <th>Reported Problem</th>
+                            <td><span t-field="o.reported_issue"/></td>
+                        </tr>
+                        <tr>
+                            <th>Accessories Received</th>
+                            <td>
+                                <span t-if="o.accessories" t-field="o.accessories"/>
+                                <span t-else="">None</span>
+                            </td>
+                        </tr>
+                        <tr t-if="o.device_condition">
+                            <th>Condition on Arrival</th>
+                            <td><span t-field="o.device_condition"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div t-if="o.company_id.repair_terms" class="mt-3 small">
+                    <strong>Terms</strong>
+                    <div t-field="o.company_id.with_context(lang=o.partner_id.lang).repair_terms"/>
+                </div>
+
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <strong>Customer Signature</strong>
+                        <div t-if="o.intake_signature" class="mt-2">
+                            <img t-att-src="image_data_uri(o.intake_signature)" alt="Signature"
+                                 style="max-height: 80px; max-width: 250px;"/>
+                        </div>
+                        <div t-else="" class="mt-5 border-bottom border-dark w-75"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Received By</strong>
+                        <div t-field="o.create_uid" class="mt-2"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_intake_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="repair_shop.report_intake_receipt_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

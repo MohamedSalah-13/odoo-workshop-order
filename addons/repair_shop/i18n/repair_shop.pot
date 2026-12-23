@@ -1,0 +1,416 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* repair_shop
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 08:42+0000\n"
+"PO-Revision-Date: 2026-12-23 08:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: repair_shop
+#: model:ir.actions.report,print_report_name:repair_shop.action_report_intake_receipt
+msgid "'Intake Receipt - %s' % object.name.replace('/', '-')"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+msgid "<small class=\"text-muted\">Repair Order</small>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<small>Scan to track your repair</small>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<strong>Customer Signature</strong>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<strong>Customer: </strong>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<strong>Phone: </strong>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<strong>Received By</strong>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<strong>Received On: </strong>"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "<strong>Terms</strong>"
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/repair_order.py:0
+msgid "A finished or delivered repair order cannot be deleted."
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__access_warning
+msgid "Access warning"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__accessories
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "Accessories Received"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,help:repair_shop.field_repair_order__device_description
+msgid "Brand and model, as the customer describes it."
+msgstr ""
+
+#. module: repair_shop
+#: model:res.groups,comment:repair_shop.group_repair_manager
+msgid "Can also delete repair orders and undo a handover."
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields.selection,name:repair_shop.selection__repair_order__shop_status__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model,name:repair_shop.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__device_condition
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "Condition on Arrival"
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/repair_order.py:0
+msgid ""
+"Confirm or cancel quotation %(quotation)s before handing over %(repair)s."
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "Customer Page"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Customer Phone"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,help:repair_shop.field_repair_order__access_url
+msgid "Customer Portal URL"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__intake_signature
+msgid "Customer Signature"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields.selection,name:repair_shop.selection__repair_order__shop_status__delivered
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "Delivered"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__device_description
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Device"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "Device Intake"
+msgstr ""
+
+#. module: repair_shop
+#: model:res.groups,name:repair_shop.group_repair_front_desk
+msgid "Front Desk"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "Hand Over to Customer"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__delivered_by_id
+msgid "Handed Over By"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__delivered_date
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+msgid "Handed Over On"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__device_serial
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "IMEI / Serial Number"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields.selection,name:repair_shop.selection__repair_order__shop_status__in_repair
+msgid "In Repair"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.actions.report,name:repair_shop.action_report_intake_receipt
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "Intake Receipt"
+msgstr ""
+
+#. module: repair_shop
+#: model:res.groups,name:repair_shop.group_repair_manager
+msgid "Manager"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "My Repairs"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "None"
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/repair_order.py:0
+msgid "Only a repair manager can delete a repair order. Cancel it instead."
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__access_url
+msgid "Portal Access URL"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,help:repair_shop.field_res_company__repair_terms
+msgid "Printed at the bottom of every device intake receipt."
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model,name:repair_shop.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields.selection,name:repair_shop.selection__repair_order__shop_status__ready
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Ready for Pickup"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields.selection,name:repair_shop.selection__repair_order__shop_status__received
+msgid "Received"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__received_date
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+msgid "Received On"
+msgstr ""
+
+#. module: repair_shop
+#: model:res.groups,comment:repair_shop.group_repair_front_desk
+msgid ""
+"Receives devices, sends quotations and hands devices over. Sees all repair "
+"orders."
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/repair_order.py:0
+msgid ""
+"Repair %s must be finished or cancelled before the device is handed over."
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model,name:repair_shop.model_repair_order
+msgid "Repair Order"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.module.category,name:repair_shop.module_category_repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_company_form
+msgid "Repair Shop"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_res_company__repair_terms
+msgid "Repair Terms"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__reported_issue
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "Reported Problem"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__user_id
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Responsible"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+msgid "Review and approve the quotation"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model,name:repair_shop.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model,name:repair_shop.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "Scratches, broken parts, missing screws..."
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__access_token
+msgid "Security Token"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields,field_description:repair_shop.field_repair_order__shop_status
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Shop Status"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.report_intake_receipt_document
+msgid "Signature"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Still in the Shop"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model,name:repair_shop.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: repair_shop
+#: model:res.groups,name:repair_shop.group_repair_technician
+msgid "Technician"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_company_form
+msgid ""
+"Terms printed on the intake receipt, e.g. storage period and data loss."
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/repair_order.py:0
+msgid ""
+"The device of %s was already handed over. A repair manager must undo the "
+"handover first."
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "The order will be frozen once the device leaves the shop. Continue?"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "The problem in the customer's own words"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+msgid "The repair cost is ready. We will start once you approve it."
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/sale_order.py:0
+msgid ""
+"The repaired device of order %s was already handed over. A repair manager "
+"must undo the handover first."
+msgstr ""
+
+#. module: repair_shop
+#. odoo-python
+#: code:addons/repair_shop/models/repair_order.py:0
+msgid "This action requires the \"%s\" role."
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.portal_repair_tracking
+msgid "This repair was cancelled. Please contact us to collect your device."
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Unassigned"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "Undo Handover"
+msgstr ""
+
+#. module: repair_shop
+#: model:ir.model.fields.selection,name:repair_shop.selection__repair_order__shop_status__waiting_approval
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_search
+msgid "Waiting for Approval"
+msgstr ""
+
+#. module: repair_shop
+#: model:res.groups,comment:repair_shop.group_repair_technician
+msgid ""
+"Works on the repair orders assigned to them and on the unassigned queue."
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "e.g. Dell Latitude 5420"
+msgstr ""
+
+#. module: repair_shop
+#: model_terms:ir.ui.view,arch_db:repair_shop.view_repair_order_form
+msgid "e.g. charger, case, SIM card"
+msgstr ""

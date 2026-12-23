@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  odoo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {odoo: 18, module: workshop_order, files: docker-compose.yml}
+          - {odoo: 18, module: repair_shop, files: docker-compose.yml}
+          - {odoo: 20, module: repair_shop, files: 'docker-compose.yml:docker-compose.odoo20.yml'}
+    name: ${{ matrix.module }} on Odoo ${{ matrix.odoo }}
+    env:
+      COMPOSE_FILE: ${{ matrix.files }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ${{ matrix.module }} and run its tests
+        run: |
+          set -o pipefail
+          docker compose run --rm -T odoo \
+            odoo -d ci -i ${{ matrix.module }} \
+            --test-tags /${{ matrix.module }} --stop-after-init 2>&1 | tee odoo.log
+          # Odoo exits with 0 even when the tag matches no test at all.
+          grep -qE 'of [1-9][0-9]* tests' odoo.log

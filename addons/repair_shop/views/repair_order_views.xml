@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_repair_order_form" model="ir.ui.view">
+        <field name="name">repair.order.form.repair.shop</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_repair_cancel']" position="before">
+                <button name="action_deliver" type="object" string="Hand Over to Customer"
+                        class="oe_highlight" groups="repair_shop.group_repair_front_desk"
+                        confirm="The order will be frozen once the device leaves the shop. Continue?"
+                        invisible="state not in ('done', 'cancel') or delivered_date"/>
+                <button name="action_undo_delivery" type="object" string="Undo Handover"
+                        groups="repair_shop.group_repair_manager"
+                        invisible="not delivered_date"/>
+            </xpath>
+            <xpath expr="//button[@name='action_create_sale_order']" position="attributes">
+                <attribute name="invisible">state == 'cancel' or sale_order_id or delivered_date</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_repair_cancel_draft']" position="attributes">
+                <attribute name="invisible">state != 'cancel' or delivered_date</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_tracking_page" type="object" string="Customer Page"
+                        class="oe_stat_button" icon="fa-qrcode" invisible="not id"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <widget name="web_ribbon" title="Delivered" invisible="not delivered_date"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">sale_order_id or delivered_date</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="device_description" placeholder="e.g. Dell Latitude 5420" readonly="delivered_date"/>
+                <field name="device_serial" readonly="delivered_date"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="received_date" readonly="delivered_date"/>
+                <field name="delivered_date" invisible="not delivered_date"/>
+                <field name="delivered_by_id" invisible="not delivered_date"/>
+            </xpath>
+            <xpath expr="//page[@name='parts']" position="before">
+                <page string="Device Intake" name="device_intake">
+                    <group>
+                        <group>
+                            <field name="reported_issue" placeholder="The problem in the customer's own words"
+                                   readonly="delivered_date"/>
+                            <field name="accessories" placeholder="e.g. charger, case, SIM card"
+                                   readonly="delivered_date"/>
+                        </group>
+                        <group>
+                            <field name="device_condition" placeholder="Scratches, broken parts, missing screws..."
+                                   readonly="delivered_date"/>
+                            <field name="intake_signature" widget="signature" options="{'full_name': 'partner_id'}"
+                                   readonly="delivered_date"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_repair_order_list" model="ir.ui.view">
+        <field name="name">repair.order.list.repair.shop</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="before">
+                <field name="device_description" readonly="1" optional="show"/>
+                <field name="device_serial" readonly="1" optional="hide"/>
+            </xpath>
+            <!-- The shop status also tells ready devices from delivered ones. -->
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="shop_status" optional="show" widget="badge"
+                       decoration-info="shop_status == 'in_repair'"
+                       decoration-warning="shop_status in ('waiting_approval', 'ready')"
+                       decoration-success="shop_status == 'delivered'"
+                       decoration-danger="shop_status == 'cancelled'"
+                       decoration-muted="shop_status == 'received'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_repair_order_search" model="ir.ui.view">
+        <field name="name">repair.order.search.repair.shop</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="before">
+                <field name="device_description" string="Device"
+                       filter_domain="['|', ('device_description', 'ilike', self), ('device_serial', 'ilike', self)]"/>
+                <field name="partner_id" string="Customer Phone"
+                       filter_domain="['|', ('partner_id.phone', 'ilike', self), ('partner_id.mobile', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='filter_draft']" position="before">
+                <filter string="My Repairs" name="my_repairs" domain="[('user_id', '=', uid)]"/>
+                <filter string="Unassigned" name="unassigned" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter string="Waiting for Approval" name="waiting_approval"
+                        domain="[('shop_status', '=', 'waiting_approval')]"/>
+                <filter string="Ready for Pickup" name="ready_for_pickup" domain="[('shop_status', '=', 'ready')]"/>
+                <filter string="Still in the Shop" name="in_shop" domain="[('delivered_date', '=', False)]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='status']" position="after">
+                <filter string="Shop Status" name="group_shop_status" context="{'group_by': 'shop_status'}"/>
+                <filter string="Responsible" name="group_user" context="{'group_by': 'user_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_repair_order_kanban" model="ir.ui.view">
+        <field name="name">repair.order.kanban.repair.shop</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="before">
+                <field name="device_description"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
