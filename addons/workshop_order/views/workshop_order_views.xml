@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- شاشة القائمة -->
+    <record id="view_workshop_order_list" model="ir.ui.view">
+        <field name="name">workshop.order.list</field>
+        <field name="model">workshop.order</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="device"/>
+                <field name="user_id" optional="show"/>
+                <field name="date_received"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount_total" sum="الإجمالي"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'in_progress'"
+                       decoration-warning="state == 'done'"
+                       decoration-success="state == 'delivered'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- شاشة الطلب الواحد -->
+    <record id="view_workshop_order_form" model="ir.ui.view">
+        <field name="name">workshop.order.form</field>
+        <field name="model">workshop.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- type="object": الزر يستدعي دالة Python بنفس الاسم -->
+                    <button name="action_start" type="object" string="بدء الإصلاح"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="جاهز للتسليم"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_deliver" type="object" string="تسليم للعميل"
+                            class="btn-primary" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="إلغاء الطلب"
+                            confirm="هل تريد إلغاء هذا الطلب؟"
+                            invisible="state in ('delivered', 'cancelled')"/>
+                    <button name="action_reset" type="object" string="إعادة فتح"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,done,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state in ('delivered', 'cancelled')"/>
+                            <field name="device" placeholder="مثال: لابتوب Dell"
+                                   readonly="state in ('delivered', 'cancelled')"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="date_received" readonly="state in ('delivered', 'cancelled')"/>
+                            <field name="date_delivered" invisible="not date_delivered"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="problem" placeholder="اكتب وصف العطل كما قاله العميل"/>
+                    <notebook>
+                        <page string="القطع والأجور" name="lines">
+                            <field name="line_ids" readonly="state in ('done', 'delivered', 'cancelled')">
+                                <!-- editable: الكتابة مباشرة داخل الجدول -->
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- البحث والفلاتر -->
+    <record id="view_workshop_order_search" model="ir.ui.view">
+        <field name="name">workshop.order.search</field>
+        <field name="model">workshop.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="device"/>
+                <filter name="my_orders" string="طلباتي" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open_orders" string="لم تُسلَّم بعد"
+                        domain="[('state', 'in', ('draft', 'in_progress', 'done'))]"/>
+                <group>
+                    <filter name="group_state" string="الحالة" context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="الفني" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- الأكشن: ما الذي يُفتح عند الضغط على القائمة -->
+    <record id="action_workshop_order" model="ir.actions.act_window">
+        <field name="name">طلبات الصيانة</field>
+        <field name="res_model">workshop.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open_orders': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">سجّل أول جهاز استلمته</p>
+        </field>
+    </record>
+
+    <!-- القوائم -->
+    <menuitem id="menu_workshop_root" name="الورشة" sequence="50"/>
+    <menuitem id="menu_workshop_order" name="طلبات الصيانة"
+              parent="menu_workshop_root" action="action_workshop_order"/>
+</odoo>

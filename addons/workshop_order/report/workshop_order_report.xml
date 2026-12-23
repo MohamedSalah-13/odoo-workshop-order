@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- binding_model_id: يظهر التقرير في زر "طباعة" داخل شاشة الطلب -->
+    <record id="action_report_workshop_order" model="ir.actions.report">
+        <field name="name">إيصال صيانة</field>
+        <field name="model">workshop.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">workshop_order.report_workshop_order</field>
+        <field name="report_file">workshop_order.report_workshop_order</field>
+        <field name="print_report_name">'إيصال صيانة - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_workshop_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- QWeb: قالب HTML يحوله أودو إلى PDF. docs هي الطلبات المختارة للطباعة -->
+    <template id="report_workshop_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" dir="rtl" style="text-align: right;">
+                        <h2>إيصال صيانة <span t-field="o.name" dir="ltr"/></h2>
+
+                        <table class="table table-borderless" style="width: 100%;">
+                            <tr>
+                                <td><strong>العميل: </strong><span t-field="o.partner_id"/></td>
+                                <td><strong>تاريخ الاستلام: </strong><span t-field="o.date_received"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>الجهاز: </strong><span t-field="o.device"/></td>
+                                <td><strong>الحالة: </strong><span t-field="o.state"/></td>
+                            </tr>
+                        </table>
+                        <p t-if="o.problem"><strong>العطل: </strong><span t-field="o.problem"/></p>
+
+                        <table class="table table-sm" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: right;">البيان</th>
+                                    <th style="text-align: center;">الكمية</th>
+                                    <th style="text-align: left;">السعر</th>
+                                    <th style="text-align: left;">الإجمالي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td style="text-align: right;"><span t-field="line.name"/></td>
+                                    <td style="text-align: center;"><span t-field="line.quantity"/></td>
+                                    <td style="text-align: left;"><span t-field="line.price_unit"/></td>
+                                    <td style="text-align: left;"><span t-field="line.subtotal"/></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="text-align: right;"><strong>الإجمالي المستحق</strong></td>
+                                    <td style="text-align: left;"><strong t-field="o.amount_total"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- وراثة الشاشة: نضيف زرًا داخل شاشة العميل الأصلية باستخدام xpath -->
+    <record id="view_partner_form_workshop" model="ir.ui.view">
+        <field name="name">res.partner.form.workshop</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_workshop_orders" type="object"
+                        class="oe_stat_button" icon="fa-wrench" groups="base.group_user">
+                    <field name="workshop_order_count" widget="statinfo" string="طلبات الورشة"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
